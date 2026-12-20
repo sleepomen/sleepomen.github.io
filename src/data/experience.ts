@@ -18,13 +18,8 @@ export const experience: ExperienceGroup[] = [
     label: '資訊',
     en: 'Information',
     items: [
-      { year: '2026', title: '全國高中職人工智慧與資訊生活應用創新競賽', sub: '實作技術組', result: '特優' },
       { year: '2026', title: 'AITC 人工智慧高中職進階人才培育', result: '正取 學員' },
-      { year: '2026', title: 'DevJam TW 2026 黑客松競賽', sub: 'Google Cloud 組', result: '入圍複賽' },
-      { year: '2026', title: '2026 iThome 鐵人賽', sub: 'AI Engineering 組', result: '完成30日發文' },
-      { year: '2026', title: 'OSSInt 開源空間資訊於國家韌性應用 黑客松競賽', sub: '組長', result: '無緣' },
-      { year: '2026', title: '教育部 AI新世代扎根系列活動', sub: '台北場', result: '特別表現獎' },
-      { year: '2026', title: 'TAAI 高中生論文', sub: '人工智慧應用', result: '論文審查通過' },
+      { year: '2026', title: 'TAAI 2026 Conference', sub: 'Disaster Hub: AnOpen-Data-Driven RAG-GIS Decision Support Systemfor Disaster Response with Scenario Stress Testing', result: 'Accept' },
     ],
   },
   {
@@ -40,7 +35,6 @@ export const experience: ExperienceGroup[] = [
       { year: '2026', title: 'TCCA 社會創新教育年會', result: '分享組別' },
       { year: '2026', title: '北二區自主學習聯合成果動態發表競賽', result: '優選' },
       { year: '2026', title: '高雄教育節第七屆自主學習年會', result: '佳作' },
-      { year: '2026', title: 'Fustar 未來之星 科學創意挑戰賽', result: '提案' },
       { year: '2025', title: '國民法官 模擬法庭', result: '秘書組/公關組 組長' },
     ],
   },

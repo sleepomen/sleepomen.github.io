@@ -24,14 +24,11 @@ export const site = {
   quoteBy: 'Socrates',
   slogan: '嘗試不同的人生',
   avatar: '/images/pochi.webp',
-  // 網站開站時間（第一個 commit），首頁的「運行時間」從這裡開始算
   launched: '2026-08-21T19:55:10+08:00',
-  // GoatCounter 帳號名稱：https://<這裡>.goatcounter.com，空白就不計數
   goatcounter: 'sleepomen',
-  // 首頁瀏覽次數的起始值：每開一次頁面 +1，這個數字會加在計數器上面（155 是換計數器前 GoatCounter 的數字）
   visitorsBase: 155,
   intro:
-    '電神們早安，我來自淡江高中人文社會班，目前為116特選牲，喜歡做開發，於資訊、電機、人文社會領域都有相關經驗，這裡可以看我發心得或是分享一些酷東西，可以叫我 Vessel，各位多多指教。',
+    'From TSKH, HSS, 個人認為是一個經歷奇特的人，國小是體育班，國中是美術班，高中前段時間待過雙語班，最後加入人文社會班，從去年開始深耕資訊領域，還算是小白，~~可以說我是一個極致的跨領域人才~~，以人文社會為基礎，資訊科技為輔，跨足社會議題、永續發展以及人工智慧，什麼東西都想試試看，來跟我聊聊吧!',
 };
 
 export const nav = [
