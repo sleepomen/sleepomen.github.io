@@ -166,6 +166,9 @@ const folder = series && getSeries(series);
     grid-template-columns: 70px 1fr auto;
     gap: 16px;
     align-items: baseline;
+    align-content: center;
+    /* 有沒有簡介都一樣高 */
+    min-height: 90px;
     padding: 18px 4px;
     border-bottom: 1px solid var(--line);
     transition: background 0.15s, padding 0.15s;
@@ -205,7 +208,8 @@ const folder = series && getSeries(series);
   }
 
   .title {
-    font-weight: 500;
+    font-family: var(--font-serif);
+    font-weight: 600;
     transition: color 0.15s;
   }
 
@@ -235,6 +239,7 @@ const folder = series && getSeries(series);
     .list a {
       grid-template-columns: 1fr;
       gap: 2px;
+      min-height: 142px;
     }
   }
 </style>

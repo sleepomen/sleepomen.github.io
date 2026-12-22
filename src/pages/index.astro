@@ -10,11 +10,14 @@ import { getCategory } from '../data/categories';
 import { getSeries } from '../data/series';
 
 const posts = await getPosts();
-// 最新 3 項：同一個資料夾的文章收成一格，點進去是資料夾頁
+// 最新一篇放大顯示，附封面
+const featured = posts[0];
+// 接下來 3 項：同一個資料夾的文章收成一格，點進去是資料夾頁
 const latest: { href: string; date: Date; title: string; tag: string }[] = [];
 for (const p of posts) {
   if (latest.length >= 3) break;
   const sid = p.data.series;
+  if (p === featured && !sid) continue;
   if (sid) {
     const href = `/blog/series/${sid}/`;
     if (!latest.some((e) => e.href === href)) {
@@ -89,9 +92,46 @@ const stats: { k: string; v: string; note: string; live?: 'uptime' | 'visitors' 
     </div>
   </section>
 
-  <!-- 02 experience -->
+  <!-- 02 blog -->
   <section class="section">
-    <SectionHead idx="02" title="經歷" en="Experience" more={{ href: '/experience/', label: 'all' }} />
+    <SectionHead idx="02" title="文章" en="Blog" more={{ href: '/blog/', label: 'archive' }} />
+    {
+      featured && (
+        <a class="card featured" href={`/blog/${featured.id}/`}>
+          <div class="cover">
+            {featured.data.cover ? (
+              <img src={featured.data.cover} alt="" loading="lazy" />
+            ) : (
+              <span class="cover-text mono" aria-hidden="true">{featured.data.tags[0] ?? getCategory(featured.data.category).label}</span>
+            )}
+          </div>
+          <div class="featured-body">
+            <span class="label">Latest</span>
+            <h3>{featured.data.title}</h3>
+            {featured.data.description && <p>{featured.data.description}</p>}
+            <span class="mono date">{formatDate(featured.data.date)} · {getCategory(featured.data.category).label}</span>
+          </div>
+        </a>
+      )
+    }
+    <ul class="post-list">
+      {
+        latest.map((e) => (
+          <li>
+            <a href={e.href}>
+              <span class="mono date">{formatDate(e.date)}</span>
+              <span class="title">{e.title}</span>
+              <span class="tags mono">{e.tag}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- 03 experience -->
+  <section class="section">
+    <SectionHead idx="03" title="經歷" en="Experience" more={{ href: '/experience/', label: 'all' }} />
     <div class="exp-grid">
       {
         experience.map((g, i) => (
@@ -115,24 +155,6 @@ const stats: { k: string; v: string; note: string; live?: 'uptime' | 'visitors' 
         ))
       }
     </div>
-  </section>
-
-  <!-- 03 blog -->
-  <section class="section">
-    <SectionHead idx="03" title="文章" en="Blog" more={{ href: '/blog/', label: 'archive' }} />
-    <ul class="post-list">
-      {
-        latest.map((e) => (
-          <li>
-            <a href={e.href}>
-              <span class="mono date">{formatDate(e.date)}</span>
-              <span class="title">{e.title}</span>
-              <span class="tags mono">{e.tag}</span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
   </section>
 
   <!-- 04 contact -->
@@ -389,6 +411,71 @@ const stats: { k: string; v: string; note: string; live?: 'uptime' | 'visitors' 
     margin-top: 2px;
   }
 
+  /* 最新文章（附封面） */
+  .featured {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    margin-bottom: 24px;
+    overflow: hidden;
+    border-radius: 0;
+  }
+
+  .featured:hover {
+    border-color: var(--accent);
+  }
+
+  .cover {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background-color: var(--surface-2);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 32px 32px;
+    border-right: 1px solid var(--line);
+  }
+
+  .cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .cover-text {
+    padding: 16px;
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    color: var(--accent);
+    text-align: center;
+  }
+
+  .featured-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 24px;
+  }
+
+  .featured h3 {
+    margin: 0;
+    font-size: 1.3rem;
+    line-height: 1.45;
+    transition: color 0.15s;
+  }
+
+  .featured:hover h3 {
+    color: var(--accent);
+  }
+
+  .featured p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--text-2);
+  }
+
   /* posts */
   .post-list {
     list-style: none;
@@ -423,7 +510,8 @@ const stats: { k: string; v: string; note: string; live?: 'uptime' | 'visitors' 
   }
 
   .title {
-    font-weight: 500;
+    font-family: var(--font-serif);
+    font-weight: 600;
     transition: color 0.15s;
   }
 
@@ -515,6 +603,15 @@ const stats: { k: string; v: string; note: string; live?: 'uptime' | 'visitors' 
 
     .stat:nth-child(n + 3) {
       border-top: 1px solid var(--line);
+    }
+
+    .featured {
+      grid-template-columns: 1fr;
+    }
+
+    .cover {
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
     }
 
     .post-list a {
